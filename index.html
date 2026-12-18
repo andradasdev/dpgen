@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- Anti-clickjacking (a CSP em <meta> ignora frame-ancestors). Síncrono, antes do app. -->
+    <script src="/dpgen/frame-guard.js"></script>
+
+    <title>DPGen — gerador determinístico de senhas</title>
+    <meta
+      name="description"
+      content="DPGen (Deterministic Password Generator) gera a mesma senha forte a partir das mesmas entradas, usando Argon2id no seu navegador. Sem cofre, sem servidor, sem armazenamento."
+    />
+
+    <!-- A cor da barra do navegador acompanha o tema escolhido pelo sistema. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a12" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" type="image/svg+xml" href="/dpgen/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/dpgen/icons/apple-touch-icon.png" />
+
+    <!-- A abertura usa o wordmark em JetBrains Mono: pré-carrega para não piscar. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/dpgen/fonts/jetbrains-mono-latin-wght-normal.woff2"
+    />
+
+    <!-- Sem crawler de rede: a página não depende de nada externo, mas também
+         não deve indexar receitas coladas no fragmento. -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="referrer" content="no-referrer" />
+
+    <!-- Scrapers de link não resolvem caminhos relativos com confiança, então
+         estas precisam ser absolutas (veja VITE_SITE_URL no .env). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://andradasdev.github.io/dpgen/" />
+    <meta property="og:title" content="DPGen — gerador determinístico de senhas" />
+    <meta
+      property="og:description"
+      content="Sua senha não é guardada: ela é recalculada com Argon2id a partir da sua senha-mestra. Mesmas entradas, mesma senha, em qualquer aparelho."
+    />
+    <meta property="og:image" content="https://andradasdev.github.io/dpgen/icons/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/dpgen/assets/index--M8l4Zb1.js"></script>
+    <link rel="stylesheet" crossorigin href="/dpgen/assets/index-Bg9C0KMo.css">
+  <link rel="manifest" href="/dpgen/manifest.webmanifest"></head>
+  <body>
+    <!-- Abertura de 700 ms, a mesma do Cestou v2. Só markup e atributos: a CSP
+         bloqueia estilo inline, então toda a animação está em src/index.css.
+         Sem JavaScript ela some sozinha no fim da animação. -->
+    <div class="abertura" id="abertura" aria-hidden="true">
+      <div class="abertura__grupo">
+        <svg class="abertura__logo" viewBox="240 200 544 560" width="144" height="148">
+          <defs>
+            <linearGradient id="ab-g" gradientUnits="userSpaceOnUse" x1="290" y1="250" x2="734" y2="730">
+              <stop offset="0" stop-color="#7C5CFF" />
+              <stop offset="0.55" stop-color="#22D3EE" />
+              <stop offset="1" stop-color="#A3FF12" />
+            </linearGradient>
+          </defs>
+          <path d="M372 440 V372 A140 140 0 0 1 652 372 V374" fill="none" stroke="url(#ab-g)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="290" y="460" width="444" height="270" rx="64" fill="none" stroke="url(#ab-g)" stroke-width="50" />
+          <rect class="abertura__barra abertura__barra--1" x="402" y="545" width="56" height="100" rx="16" fill="#7C5CFF" />
+          <rect class="abertura__barra abertura__barra--2" x="484" y="545" width="56" height="100" rx="16" fill="#22D3EE" />
+          <rect class="abertura__barra abertura__barra--3" x="566" y="545" width="56" height="100" rx="16" fill="#A3FF12" />
+        </svg>
+        <p class="abertura__nome">dpgen<span class="abertura__cursor"></span></p>
+      </div>
+      <p class="abertura__credito">
+        <svg viewBox="48 40 160 176" width="22" height="24" aria-hidden="true">
+          <path d="M128 40 L208 164 L174 164 L128 93 L82 164 L48 164 Z" fill="#A3FF12" />
+          <rect x="48" y="186" width="112" height="26" rx="4" fill="#A3FF12" />
+          <rect x="174" y="182" width="34" height="34" rx="5" fill="#7C5CFF" />
+        </svg>
+        por andrada&rsquo;s dev
+      </p>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>JavaScript é necessário</h1>
+        <p>
+          Toda a derivação de chave acontece no seu navegador — sem JavaScript não há
+          nada para executar, e nenhum servidor para fazer isso no seu lugar. Se você
+          prefere não habilitar, use a implementação de referência em Node descrita no
+          repositório: ela produz exatamente a mesma senha.
+        </p>
+      </div>
+    </noscript>
+  </body>
+</html>
